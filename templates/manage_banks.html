@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block content %}
+<div class="card">
+    <h2>🏦 {% trans "Banklar boshqaruvi" %}</h2>
+
+    {% if error %}
+    <p style="color:#e05260; background:rgba(220,50,50,0.1); padding:10px 16px; border-radius:10px; margin-top:15px;">{{ error }}</p>
+    {% endif %}
+    {% if success %}
+    <p class="success">{{ success }}</p>
+    {% endif %}
+
+    <!-- Bank qo'shish -->
+    <form method="post" style="margin-top:20px;">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="add_bank">
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+            <input type="text" name="name" placeholder="Bank nomi" style="flex:1; min-width:200px;" required>
+            <button type="submit">➕ {% trans "Qo'shish" %}</button>
+        </div>
+    </form>
+
+    <!-- Banklar ro'yxati -->
+    <div style="overflow-x:auto; margin-top:25px;">
+    <table class="report-table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>{% trans "Bank nomi" %}</th>
+                <th style="min-width:100px;">{% trans "Amal" %}</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for bank in banks %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ bank.name }}</td>
+                <td>
+                    <form method="post" action="{% url 'delete_bank' bank.id %}"
+                          onsubmit="return confirm('{{ bank.name }} bankini o\'chirmoqchimisiz?')">
+                        {% csrf_token %}
+                        <button type="submit" style="
+                            background:linear-gradient(135deg,#e05260,#c0392b);
+                            color:white; border:none;
+                            padding:6px 14px; border-radius:20px;
+                            cursor:pointer; font-size:13px;">
+                            🗑 {% trans "O'chir" %}
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="3" style="text-align:center;">{% trans "Banklar topilmadi" %}</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    </div>
+</div>
+{% endblock %}

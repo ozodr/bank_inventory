@@ -1,0 +1,22 @@
+# Virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Django
+db.sqlite3
+*.log
+
+# Compiled translations
+locale/*/LC_MESSAGES/*.mo
+
+# Environment variables
+.env
+
+# IDE
+.idea/
+*.iml

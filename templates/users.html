@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card">
+
+<h2>Hodimlar boshqaruvi</h2>
+
+<a href="{% url 'dashboard' %}">
+<button type="button">Bosh sahifa</button>
+</a>
+
+{% if error %}
+<p class="error">{{ error }}</p>
+{% endif %}
+
+{% if success %}
+<p class="success">{{ success }}</p>
+{% endif %}
+
+<!-- Yangi hodim qo'shish -->
+<h3 style="margin-top:25px;">Yangi hodim qo'shish</h3>
+<form method="post">
+{% csrf_token %}
+<input type="hidden" name="action" value="add_user">
+
+<label>Username</label>
+<input type="text" name="username" required>
+
+<label>Parol</label>
+<input type="password" name="password" required>
+
+<label>Rol</label>
+<select name="role" style="width:100%; padding:12px 14px; margin-top:6px; border-radius:12px; border:1.5px solid rgba(255,255,255,0.7); background:rgba(255,255,255,0.55); font-size:15px; font-family:inherit; color:#2d2d4e;">
+    <option value="operator">Operator</option>
+    <option value="admin">Admin</option>
+</select>
+
+<br>
+<button type="submit">Qo'shish</button>
+</form>
+
+<!-- Hodimlar ro'yxati -->
+<h3 style="margin-top:30px;">Hodimlar ro'yxati</h3>
+<div style="overflow-x:auto;">
+<table class="report-table">
+<thead>
+<tr>
+<th>Username</th>
+<th>Ism Familiya</th>
+<th>Lavozim</th>
+<th>Rol</th>
+<th>Amal</th>
+</tr>
+</thead>
+<tbody>
+{% for u in users %}
+<tr>
+<td>{{ u.username }}</td>
+<td>{{ u.profile.first_name }} {{ u.profile.last_name }}</td>
+<td>{{ u.profile.lavozim|default:"-" }}</td>
+<td>
+    <form method="post" style="display:inline;">
+    {% csrf_token %}
+    <input type="hidden" name="action" value="change_role">
+    <input type="hidden" name="user_id" value="{{ u.id }}">
+    <select name="role" onchange="this.form.submit()"
+        style="padding:5px 8px; border-radius:8px; border:1.5px solid rgba(255,255,255,0.7); background:rgba(255,255,255,0.55); font-family:inherit; font-size:13px; color:#2d2d4e;">
+        <option value="operator" {% if u.profile.role == 'operator' %}selected{% endif %}>Operator</option>
+        <option value="admin" {% if u.profile.role == 'admin' %}selected{% endif %}>Admin</option>
+    </select>
+    </form>
+</td>
+<td>
+    {% if u.id != request.user.id %}
+    <form method="post" style="display:inline;"
+          onsubmit="return confirm('{{ u.username }} ni o\'chirmoqchimisiz?')">
+    {% csrf_token %}
+    <input type="hidden" name="action" value="delete_user">
+    <input type="hidden" name="user_id" value="{{ u.id }}">
+    <button type="submit" style="background:red; color:white; border:none; padding:5px 12px; border-radius:8px; margin-top:0; font-size:13px; cursor:pointer;">
+        O'chir
+    </button>
+    </form>
+    {% else %}
+    <span style="font-size:13px; color:gray;">Siz</span>
+    {% endif %}
+</td>
+</tr>
+{% empty %}
+<tr><td colspan="5">Hodimlar topilmadi</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block content %}
+
+<div class="card">
+
+<h2>{% trans "Profil" %}</h2>
+
+<a href="{% url 'dashboard' %}">
+<button type="button">{% trans "Bosh sahifa" %}</button>
+</a>
+
+{% if message %}
+<p class="{% if 'xato' in message or 'noto' in message %}error{% else %}success{% endif %}"
+   style="margin-top:15px;">
+    {{ message }}
+</p>
+{% endif %}
+
+<!-- Profil ma'lumotlari -->
+<h3 style="margin-top:25px;">{% trans "Ma'lumotlarni yangilash" %}</h3>
+<form method="post">
+{% csrf_token %}
+<input type="hidden" name="action" value="update_profile">
+
+<label>{% trans "Ism" %}</label>
+<input type="text" name="first_name" value="{{ profile.first_name }}">
+
+<label>{% trans "Familiya" %}</label>
+<input type="text" name="last_name" value="{{ profile.last_name }}">
+
+<label>{% trans "Lavozim" %}</label>
+<input type="text" name="lavozim" value="{{ profile.lavozim }}">
+
+<br>
+<button type="submit">{% trans "Saqlash" %}</button>
+</form>
+
+<!-- Parol o'zgartirish -->
+<h3 style="margin-top:30px;">{% trans "Parol o'zgartirish" %}</h3>
+<form method="post">
+{% csrf_token %}
+<input type="hidden" name="action" value="change_password">
+
+<label>{% trans "Eski parol" %}</label>
+<input type="password" name="old_password">
+
+<label>{% trans "Yangi parol" %}</label>
+<input type="password" name="new_password">
+
+<label>{% trans "Yangi parolni tasdiqlang" %}</label>
+<input type="password" name="confirm_password">
+
+<br>
+<button type="submit">{% trans "Parolni o'zgartirish" %}</button>
+</form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block content %}
+
+<style>
+    .container { max-width: 1400px !important; }
+    .card { padding: 30px 20px; }
+    @media (max-width: 768px) {
+        .container { max-width: 100% !important; padding: 0 8px; }
+        .card { padding: 15px 10px; border-radius: 14px; }
+        .report-table th, .report-table td { padding: 8px 6px; font-size: 12px; }
+        button { padding: 6px 10px; font-size: 12px; }
+    }
+</style>
+
+<div class="card">
+
+<h2>{% trans "Hisobotlar" %}</h2>
+
+<!--<a href="{% url 'dashboard' %}">-->
+<!--<button type="button">{% trans "Bosh sahifa" %}</button>-->
+<!--</a>-->
+
+<!-- Filter form -->
+<form method="get" action="{% url 'reports' %}">
+<div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:15px; margin-bottom:20px;">
+    <div style="display:flex; flex-direction:column; flex:1; min-width:140px;">
+        <label>{% trans "Boshlanish sana" %}</label>
+        <input type="date" name="start_date" value="{{ request.GET.start_date }}">
+    </div>
+    <div style="display:flex; flex-direction:column; flex:1; min-width:140px;">
+        <label>{% trans "Tugash sana" %}</label>
+        <input type="date" name="end_date" value="{{ request.GET.end_date }}">
+    </div>
+    <div style="display:flex; gap:8px; align-items:flex-end; flex-wrap:wrap;">
+        <button type="submit">{% trans "Filter" %}</button>
+        <a href="{% url 'export_word' %}?start_date={{ request.GET.start_date }}&end_date={{ request.GET.end_date }}">
+            <button type="button">{% trans "Hisobot chiqarish" %}</button>
+        </a>
+    </div>
+</div>
+</form>
+
+<div style="overflow-x:auto; margin-top:10px;">
+<table class="report-table" style="min-width:1100px; width:100%;">
+<thead>
+<tr>
+<th>{% trans "Bank" %}</th>
+<th>{% trans "Qavat" %}</th>
+<th>{% trans "Xona" %}</th>
+<th>{% trans "Stol" %}</th>
+<th>{% trans "Qurilma" %}</th>
+<th>{% trans "Port" %}</th>
+<th>{% trans "Serial" %}</th>
+<th>{% trans "IP" %}</th>
+<th>{% trans "Operator" %}</th>
+<th>{% trans "Sana" %}</th>
+<th style="min-width:160px;">{% trans "Amal" %}</th>
+</tr>
+</thead>
+
+<tbody>
+{% for item in results %}
+<tr>
+<td>{{ item.bank.name }}</td>
+<td>{{ item.floor_number }}</td>
+<td>{{ item.room_number }}</td>
+<td>{{ item.desk_number }}</td>
+<td>{{ item.device.name }}</td>
+<td>{{ item.port_number }}</td>
+<td>{{ item.serial_number }}</td>
+<td>{{ item.ip_address }}</td>
+<td>{{ item.operator.username }}</td>
+<td>{{ item.created_at|date:"d-m-Y H:i" }}</td>
+<td style="display:flex; gap:6px; flex-wrap:wrap;">
+    <a href="{% url 'edit_inventory' item.id %}">
+        <button type="button">{% trans "Tahrirlash" %}</button>
+    </a>
+    <form method="post" action="{% url 'delete_inventory' item.id %}"
+          style="display:inline;"
+          onsubmit="return confirm('{% trans "Haqiqatan ham o\'chirmoqchimisiz?" %}')">
+        {% csrf_token %}
+        <button type="submit" style="background:linear-gradient(135deg,#e05260,#c0392b); color:white; border:none; padding:6px 14px; border-radius:20px; cursor:pointer; font-size:13px;">
+            {% trans "O'chir" %}
+        </button>
+    </form>
+</td>
+</tr>
+{% empty %}
+<tr>
+<td colspan="11">{% trans "Ma'lumot topilmadi" %}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+
+<!-- Pagination -->
+{% if results.paginator.num_pages > 1 %}
+<div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center; align-items:center; margin-top:20px;">
+
+    {% if results.has_previous %}
+        <a href="?page=1{% if request.GET.start_date %}&start_date={{ request.GET.start_date }}&end_date={{ request.GET.end_date }}{% endif %}">
+            <button type="button">« {% trans "Birinchi" %}</button>
+        </a>
+        <a href="?page={{ results.previous_page_number }}{% if request.GET.start_date %}&start_date={{ request.GET.start_date }}&end_date={{ request.GET.end_date }}{% endif %}">
+            <button type="button">‹ {% trans "Oldingi" %}</button>
+        </a>
+    {% endif %}
+
+    <span style="padding: 6px 12px;">
+        {{ results.number }} / {{ results.paginator.num_pages }} {% trans "sahifa" %}
+        &nbsp;({% trans "Jami" %}: {{ results.paginator.count }} {% trans "ta" %})
+    </span>
+
+    {% if results.has_next %}
+        <a href="?page={{ results.next_page_number }}{% if request.GET.start_date %}&start_date={{ request.GET.start_date }}&end_date={{ request.GET.end_date }}{% endif %}">
+            <button type="button">{% trans "Keyingi" %} ›</button>
+        </a>
+        <a href="?page={{ results.paginator.num_pages }}{% if request.GET.start_date %}&start_date={{ request.GET.start_date }}&end_date={{ request.GET.end_date }}{% endif %}">
+            <button type="button">{% trans "Oxirgi" %} »</button>
+        </a>
+    {% endif %}
+
+</div>
+{% endif %}
+
+</div>
+
+{% endblock %}

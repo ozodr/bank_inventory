@@ -1,0 +1,360 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-03-11 12:17+0500\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: .\config\settings.py:123
+msgid "O'zbek"
+msgstr ""
+
+#: .\config\settings.py:124
+msgid "Русский"
+msgstr ""
+
+#: .\templates\base.html:9 .\templates\base.html:18
+msgid "Bank inventar tizimi"
+msgstr ""
+
+#: .\templates\base.html:23 .\templates\profile.html:8
+msgid "Profil"
+msgstr ""
+
+#: .\templates\base.html:25 .\templates\login_history.html:8
+msgid "Kirish tarixi"
+msgstr ""
+
+#: .\templates\base.html:26
+msgid "Hodimlar"
+msgstr ""
+
+#: .\templates\base.html:29
+msgid "Chiqish"
+msgstr ""
+
+#: .\templates\dashboard.html:8
+msgid "Inventar tizimi"
+msgstr ""
+
+#: .\templates\dashboard.html:12
+msgid "Qidiruv"
+msgstr ""
+
+#: .\templates\dashboard.html:15 .\templates\reports.html:8
+msgid "Hisobotlar"
+msgstr ""
+
+#: .\templates\dashboard.html:20
+msgid "Ma'lumotlar saqlandi"
+msgstr ""
+
+#: .\templates\dashboard.html:27
+msgid "Bank nomi"
+msgstr ""
+
+#: .\templates\dashboard.html:30
+msgid "Bank tanlang"
+msgstr ""
+
+#: .\templates\dashboard.html:37 .\templates\dashboard.html:70
+msgid "Qidirish..."
+msgstr ""
+
+#: .\templates\dashboard.html:52 .\templates\search.html:19
+msgid "Xona raqami"
+msgstr ""
+
+#: .\templates\dashboard.html:56 .\templates\search.html:21
+msgid "Stol raqami"
+msgstr ""
+
+#: .\templates\dashboard.html:60
+msgid "Qurilmalar"
+msgstr ""
+
+#: .\templates\dashboard.html:63
+msgid "Qurilma tanlang"
+msgstr ""
+
+#: .\templates\dashboard.html:85 .\templates\search.html:23
+msgid "Port raqami"
+msgstr ""
+
+#: .\templates\dashboard.html:89 .\templates\search.html:25
+msgid "Seriya raqami"
+msgstr ""
+
+#: .\templates\dashboard.html:93
+msgid "IP Address"
+msgstr ""
+
+#: .\templates\dashboard.html:94
+msgid "Masalan: 10.0.0.25"
+msgstr ""
+
+#: .\templates\dashboard.html:102 .\templates\edit.html:47
+#: .\templates\profile.html:37
+msgid "Saqlash"
+msgstr ""
+
+#: .\templates\dashboard.html:120
+msgid "Natija topilmadi"
+msgstr ""
+
+#: .\templates\edit.html:8
+msgid "Ma'lumotni tahrirlash"
+msgstr ""
+
+#: .\templates\edit.html:14 .\templates\reports.html:39
+#: .\templates\search.html:42
+msgid "Bank"
+msgstr ""
+
+#: .\templates\edit.html:23 .\templates\reports.html:40
+#: .\templates\search.html:43
+msgid "Xona"
+msgstr ""
+
+#: .\templates\edit.html:26 .\templates\reports.html:41
+#: .\templates\search.html:44
+msgid "Stol"
+msgstr ""
+
+#: .\templates\edit.html:29 .\templates\reports.html:42
+#: .\templates\search.html:45
+msgid "Qurilma"
+msgstr ""
+
+#: .\templates\edit.html:38 .\templates\reports.html:43
+#: .\templates\search.html:46
+msgid "Port"
+msgstr ""
+
+#: .\templates\edit.html:41 .\templates\reports.html:44
+#: .\templates\search.html:47
+msgid "Serial"
+msgstr ""
+
+#: .\templates\edit.html:44 .\templates\reports.html:45
+#: .\templates\search.html:48
+msgid "IP"
+msgstr ""
+
+#: .\templates\login.html:8
+msgid "Tizimga kirish"
+msgstr ""
+
+#: .\templates\login.html:11
+msgid "Login yoki parol noto'g'ri"
+msgstr ""
+
+#: .\templates\login.html:18
+msgid "Login"
+msgstr ""
+
+#: .\templates\login.html:21 .\templates\manage_users.html:31
+msgid "Parol"
+msgstr ""
+
+#: .\templates\login.html:24
+msgid "Kirish"
+msgstr ""
+
+#: .\templates\login_history.html:11 .\templates\manage_users.html:11
+#: .\templates\profile.html:11 .\templates\reports.html:11
+#: .\templates\search.html:11
+msgid "Bosh sahifa"
+msgstr ""
+
+#: .\templates\login_history.html:18 .\templates\manage_users.html:36
+#: .\templates\manage_users.html:70 .\templates\reports.html:46
+#: .\templates\search.html:49
+msgid "Operator"
+msgstr ""
+
+#: .\templates\login_history.html:19
+msgid "Kirish vaqti"
+msgstr ""
+
+#: .\templates\login_history.html:20
+msgid "IP manzil"
+msgstr ""
+
+#: .\templates\login_history.html:32
+msgid "Kirish tarixi topilmadi"
+msgstr ""
+
+#: .\templates\manage_users.html:8
+msgid "Hodimlar boshqaruvi"
+msgstr ""
+
+#: .\templates\manage_users.html:23
+msgid "Yangi hodim qo'shish"
+msgstr ""
+
+#: .\templates\manage_users.html:28 .\templates\manage_users.html:50
+msgid "Username"
+msgstr ""
+
+#: .\templates\manage_users.html:34 .\templates\manage_users.html:53
+msgid "Rol"
+msgstr ""
+
+#: .\templates\manage_users.html:37 .\templates\manage_users.html:71
+msgid "Admin"
+msgstr ""
+
+#: .\templates\manage_users.html:41
+msgid "Qo'shish"
+msgstr ""
+
+#: .\templates\manage_users.html:45
+msgid "Hodimlar ro'yxati"
+msgstr ""
+
+#: .\templates\manage_users.html:51
+msgid "Ism Familiya"
+msgstr ""
+
+#: .\templates\manage_users.html:52 .\templates\profile.html:33
+msgid "Lavozim"
+msgstr ""
+
+#: .\templates\manage_users.html:54 .\templates\reports.html:48
+#: .\templates\search.html:51
+msgid "Amal"
+msgstr ""
+
+#: .\templates\manage_users.html:78
+msgid "O\\'chirmoqchimisiz?"
+msgstr ""
+
+#: .\templates\manage_users.html:83 .\templates\reports.html:73
+msgid "O'chir"
+msgstr ""
+
+#: .\templates\manage_users.html:87
+msgid "Siz"
+msgstr ""
+
+#: .\templates\manage_users.html:92
+msgid "Hodimlar topilmadi"
+msgstr ""
+
+#: .\templates\profile.html:22
+msgid "Ma'lumotlarni yangilash"
+msgstr ""
+
+#: .\templates\profile.html:27
+msgid "Ism"
+msgstr ""
+
+#: .\templates\profile.html:30
+msgid "Familiya"
+msgstr ""
+
+#: .\templates\profile.html:41
+msgid "Parol o'zgartirish"
+msgstr ""
+
+#: .\templates\profile.html:46
+msgid "Eski parol"
+msgstr ""
+
+#: .\templates\profile.html:49
+msgid "Yangi parol"
+msgstr ""
+
+#: .\templates\profile.html:52
+msgid "Yangi parolni tasdiqlang"
+msgstr ""
+
+#: .\templates\profile.html:56
+msgid "Parolni o'zgartirish"
+msgstr ""
+
+#: .\templates\reports.html:18
+msgid "Boshlanish sana"
+msgstr ""
+
+#: .\templates\reports.html:22
+msgid "Tugash sana"
+msgstr ""
+
+#: .\templates\reports.html:26
+msgid "Filter"
+msgstr ""
+
+#: .\templates\reports.html:28
+msgid "Hisobot chiqarish"
+msgstr ""
+
+#: .\templates\reports.html:47 .\templates\search.html:50
+msgid "Sana"
+msgstr ""
+
+#: .\templates\reports.html:66 .\templates\search.html:69
+msgid "Tahrirlash"
+msgstr ""
+
+#: .\templates\reports.html:70
+msgid "Haqiqatan ham o\\'chirmoqchimisiz?"
+msgstr ""
+
+#: .\templates\reports.html:80
+msgid "Ma'lumot topilmadi"
+msgstr ""
+
+#: .\templates\reports.html:93
+msgid "Birinchi"
+msgstr ""
+
+#: .\templates\reports.html:96
+msgid "Oldingi"
+msgstr ""
+
+#: .\templates\reports.html:101
+msgid "sahifa"
+msgstr ""
+
+#: .\templates\reports.html:102
+msgid "Jami"
+msgstr ""
+
+#: .\templates\reports.html:102
+msgid "ta"
+msgstr ""
+
+#: .\templates\reports.html:107
+msgid "Keyingi"
+msgstr ""
+
+#: .\templates\reports.html:110
+msgid "Oxirgi"
+msgstr ""
+
+#: .\templates\search.html:8
+msgid "Qurilmalarni qidirish"
+msgstr ""
+
+#: .\templates\search.html:27
+msgid "IP address"
+msgstr ""
+
+#: .\templates\search.html:29
+msgid "Qidirish"
+msgstr ""

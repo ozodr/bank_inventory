@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block content %}
+
+<div class="card">
+
+<h2>{% trans "Ma'lumotni tahrirlash" %}</h2>
+
+<form method="post">
+
+{% csrf_token %}
+
+<label>{% trans "Bank" %}</label>
+<select name="bank">
+{% for bank in banks %}
+<option value="{{ bank.id }}" {% if bank.id == item.bank.id %}selected{% endif %}>
+{{ bank.name }}
+</option>
+{% endfor %}
+</select>
+
+<label>{% trans "Xona" %}</label>
+<input type="text" name="room" value="{{ item.room_number }}">
+
+<label>{% trans "Stol" %}</label>
+<input type="text" name="desk" value="{{ item.desk_number }}">
+
+<label>{% trans "Qurilma" %}</label>
+<select name="device">
+{% for device in devices %}
+<option value="{{ device.id }}" {% if device.id == item.device.id %}selected{% endif %}>
+{{ device.name }}
+</option>
+{% endfor %}
+</select>
+
+<label>{% trans "Port" %}</label>
+<input type="text" name="port" value="{{ item.port_number }}">
+
+<label>{% trans "Serial" %}</label>
+<input type="text" name="serial" value="{{ item.serial_number }}">
+
+<label>{% trans "IP" %}</label>
+<input type="text" name="ip" value="{{ item.ip_address }}">
+
+<button type="submit">{% trans "Saqlash" %}</button>
+
+</form>
+
+</div>
+
+{% endblock %}

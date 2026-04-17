@@ -1,0 +1,360 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% load static %}
+
+{% block content %}
+
+<div class="card">
+
+<h2>{% trans "Inventar tizimi" %}</h2>
+
+{% if message %}
+<p class="success">{% trans "Ma'lumotlar saqlandi" %}</p>
+{% endif %}
+
+<form method="post" id="mainForm">
+{% csrf_token %}
+
+<!-- BANK NOMI -->
+<label>{% trans "Bank nomi" %}</label>
+<div class="custom-select-wrapper">
+    <div class="custom-select-trigger" id="bankTrigger">
+        <span id="bankLabel">{% if last_bank %}{{ last_bank }}{% else %}{% trans "Bank tanlang" %}{% endif %}</span>
+        <svg class="select-arrow" viewBox="0 0 20 20" fill="none">
+            <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+    </div>
+    <div class="custom-dropdown" id="bankDropdown">
+        <div class="dropdown-search-wrap">
+            <input type="text" class="dropdown-search" placeholder="{% trans 'Qidirish...' %}" id="bankSearch" autocomplete="off">
+        </div>
+        <div class="dropdown-list" id="bankList">
+            {% for bank in banks %}
+            <div class="dropdown-item {% if bank.name == last_bank %}active-item{% endif %}" data-value="{{ bank.name }}">
+                <span class="item-icon">🏦</span>
+                {{ bank.name }}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    <input type="hidden" name="bank" id="bankValue" value="{{ last_bank }}">
+</div>
+
+<!-- QAVAT -->
+<label>{% trans "Qavat" %}</label>
+<input type="text" name="floor" value="{{ last_floor }}">
+
+<!-- XONA RAQAMI -->
+<label>{% trans "Xona raqami" %}</label>
+<input type="text" name="room" value="{{ last_room }}">
+
+<!-- STOL RAQAMI -->
+<label>{% trans "Stol raqami" %}</label>
+<input type="text" name="desk">
+
+<!-- IP ADDRESS -->
+<label>{% trans "IP Address" %}</label>
+<input type="text" name="ip_address" placeholder="{% trans 'Masalan: 10.0.0.25' %}">
+
+<!-- QURILMALAR -->
+<div style="margin-top:20px;">
+    <label style="font-size:16px; font-weight:700;">{% trans "Qurilmalar" %}</label>
+
+    <div id="devicesList">
+        <div class="device-item" style="
+            background: rgba(255,255,255,0.4);
+            border-radius: 16px;
+            border: 1.5px solid rgba(255,255,255,0.6);
+            padding: 18px;
+            margin-top: 12px;
+        ">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <span style="font-weight:700; color:#5b8dee;">{% trans "Qurilma" %} #<span class="device-num">1</span></span>
+            </div>
+
+            <!-- QURILMA TURI (oldin) -->
+            <label>{% trans "Qurilma turi" %}</label>
+            <div class="custom-select-wrapper device-select-wrapper">
+                <div class="custom-select-trigger device-trigger">
+                    <span class="device-label">{% trans "Qurilma tanlang" %}</span>
+                    <svg class="select-arrow" viewBox="0 0 20 20" fill="none">
+                        <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="custom-dropdown device-dropdown">
+                    <div class="dropdown-search-wrap">
+                        <input type="text" class="dropdown-search" placeholder="{% trans 'Qidirish...' %}" autocomplete="off">
+                    </div>
+                    <div class="dropdown-list device-list">
+                        {% for device in devices %}
+                        <div class="dropdown-item" data-value="{{ device.name }}">
+                            <span class="item-icon">🖥️</span>
+                            {{ device.name }}
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                <input type="hidden" name="device[]" class="device-value">
+            </div>
+
+            <!-- MODEL NOMI (keyin) -->
+            <label style="margin-top:10px; display:block;">{% trans "Model nomi" %}</label>
+            <input type="text" name="model_name[]" placeholder="Masalan: HP 27 Inch">
+
+            <label style="margin-top:10px; display:block;">{% trans "Seriya raqami" %}</label>
+            <input type="text" name="serial[]">
+
+            <label style="margin-top:10px; display:block;">{% trans "Port raqami" %}</label>
+            <input type="text" name="port[]">
+        </div>
+    </div>
+
+    <button type="button" id="addDeviceBtn" style="
+        margin-top: 12px;
+        background: rgba(91,141,238,0.15);
+        color: #5b8dee;
+        border: 1.5px dashed rgba(91,141,238,0.5);
+        box-shadow: none;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        font-size: 14px;
+    ">➕ {% trans "Qurilma qo'shish" %}</button>
+</div>
+
+<br>
+<button type="submit" id="saveBtn">{% trans "Saqlash" %}</button>
+
+</form>
+</div>
+
+<template id="deviceTemplate">
+    <div class="device-item" style="
+        background: rgba(255,255,255,0.4);
+        border-radius: 16px;
+        border: 1.5px solid rgba(255,255,255,0.6);
+        padding: 18px;
+        margin-top: 12px;
+    ">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <span style="font-weight:700; color:#5b8dee;">{% trans "Qurilma" %} #<span class="device-num"></span></span>
+            <button type="button" class="remove-device-btn" style="
+                background: rgba(220,50,50,0.15);
+                border-color: rgba(220,50,50,0.3);
+                color: #e05260;
+                padding: 4px 12px;
+                font-size: 13px;
+                margin-top: 0;
+            ">✕</button>
+        </div>
+
+        <!-- QURILMA TURI (oldin) -->
+        <label>{% trans "Qurilma turi" %}</label>
+        <div class="custom-select-wrapper device-select-wrapper">
+            <div class="custom-select-trigger device-trigger">
+                <span class="device-label">{% trans "Qurilma tanlang" %}</span>
+                <svg class="select-arrow" viewBox="0 0 20 20" fill="none">
+                    <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <div class="custom-dropdown device-dropdown">
+                <div class="dropdown-search-wrap">
+                    <input type="text" class="dropdown-search" placeholder="{% trans 'Qidirish...' %}" autocomplete="off">
+                </div>
+                <div class="dropdown-list device-list">
+                    {% for device in devices %}
+                    <div class="dropdown-item" data-value="{{ device.name }}">
+                        <span class="item-icon">🖥️</span>
+                        {{ device.name }}
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            <input type="hidden" name="device[]" class="device-value">
+        </div>
+
+        <!-- MODEL NOMI (keyin) -->
+        <label style="margin-top:10px; display:block;">{% trans "Model nomi" %}</label>
+        <input type="text" name="model_name[]" placeholder="Masalan: HP 27 Inch">
+
+        <label style="margin-top:10px; display:block;">{% trans "Seriya raqami" %}</label>
+        <input type="text" name="serial[]">
+
+        <label style="margin-top:10px; display:block;">{% trans "Port raqami" %}</label>
+        <input type="text" name="port[]">
+    </div>
+</template>
+
+<script>
+(function () {
+
+    const bankTrigger = document.getElementById('bankTrigger');
+    const bankValue   = document.getElementById('bankValue');
+    if (bankValue.value) {
+        bankTrigger.classList.add('selected');
+    }
+
+    function setupBankDropdown() {
+        const trigger  = document.getElementById('bankTrigger');
+        const dropdown = document.getElementById('bankDropdown');
+        const label    = document.getElementById('bankLabel');
+        const hidden   = document.getElementById('bankValue');
+        const search   = document.getElementById('bankSearch');
+        const list     = document.getElementById('bankList');
+
+        const noResult = document.createElement('div');
+        noResult.className = 'no-result';
+        noResult.textContent = '{% trans "Natija topilmadi" %}';
+        list.appendChild(noResult);
+
+        trigger.addEventListener('click', function (e) {
+            e.stopPropagation();
+            const isOpen = dropdown.classList.contains('open');
+            closeAll();
+            if (!isOpen) {
+                dropdown.classList.add('open');
+                trigger.classList.add('active');
+                search.value = '';
+                filterItems(list, '');
+                setTimeout(() => search.focus(), 50);
+            }
+        });
+        search.addEventListener('input', function () {
+            filterItems(list, this.value.trim().toLowerCase());
+        });
+        list.addEventListener('click', function (e) {
+            const item = e.target.closest('.dropdown-item');
+            if (!item) return;
+            const val = item.dataset.value;
+            list.querySelectorAll('.dropdown-item').forEach(i => i.classList.remove('active-item'));
+            item.classList.add('active-item');
+            label.textContent = val;
+            trigger.classList.add('selected');
+            hidden.value = val;
+            closeAll();
+        });
+    }
+
+    function setupDeviceDropdown(wrapper) {
+        const trigger  = wrapper.querySelector('.device-trigger');
+        const dropdown = wrapper.querySelector('.device-dropdown');
+        const label    = wrapper.querySelector('.device-label');
+        const hidden   = wrapper.querySelector('.device-value');
+        const search   = wrapper.querySelector('.dropdown-search');
+        const list     = wrapper.querySelector('.device-list');
+
+        let noResult = list.querySelector('.no-result');
+        if (!noResult) {
+            noResult = document.createElement('div');
+            noResult.className = 'no-result';
+            noResult.textContent = '{% trans "Natija topilmadi" %}';
+            list.appendChild(noResult);
+        }
+
+        trigger.addEventListener('click', function (e) {
+            e.stopPropagation();
+            const isOpen = dropdown.classList.contains('open');
+            closeAll();
+            if (!isOpen) {
+                dropdown.classList.add('open');
+                trigger.classList.add('active');
+                search.value = '';
+                filterItems(list, '');
+                setTimeout(() => search.focus(), 50);
+            }
+        });
+        search.addEventListener('input', function () {
+            filterItems(list, this.value.trim().toLowerCase());
+        });
+        list.addEventListener('click', function (e) {
+            const item = e.target.closest('.dropdown-item');
+            if (!item) return;
+            const val = item.dataset.value;
+            list.querySelectorAll('.dropdown-item').forEach(i => i.classList.remove('active-item'));
+            item.classList.add('active-item');
+            label.textContent = val;
+            trigger.classList.add('selected');
+            hidden.value = val;
+            closeAll();
+        });
+    }
+
+    function filterItems(list, q) {
+        const items = list.querySelectorAll('.dropdown-item');
+        let visible = 0;
+        items.forEach(function (item) {
+            const text = item.textContent.trim().toLowerCase();
+            if (text.includes(q)) {
+                item.classList.remove('hidden');
+                visible++;
+            } else {
+                item.classList.add('hidden');
+            }
+        });
+        const nr = list.querySelector('.no-result');
+        if (nr) nr.style.display = visible === 0 ? 'block' : 'none';
+    }
+
+    function closeAll() {
+        document.querySelectorAll('.custom-dropdown').forEach(d => d.classList.remove('open'));
+        document.querySelectorAll('.custom-select-trigger').forEach(t => t.classList.remove('active'));
+    }
+
+    document.addEventListener('click', closeAll);
+    setupBankDropdown();
+    document.querySelectorAll('.device-select-wrapper').forEach(w => setupDeviceDropdown(w));
+
+    let deviceCount = 1;
+
+    document.getElementById('addDeviceBtn').addEventListener('click', function () {
+        deviceCount++;
+        const template = document.getElementById('deviceTemplate');
+        const clone = template.content.cloneNode(true);
+        clone.querySelector('.device-num').textContent = deviceCount;
+        document.getElementById('devicesList').appendChild(clone);
+
+        const lastItem = document.getElementById('devicesList').lastElementChild;
+        setupDeviceDropdown(lastItem.querySelector('.device-select-wrapper'));
+
+        lastItem.querySelector('.remove-device-btn').addEventListener('click', function () {
+            this.closest('.device-item').remove();
+            updateDeviceNumbers();
+        });
+    });
+
+    function updateDeviceNumbers() {
+        document.querySelectorAll('#devicesList .device-item .device-num').forEach((el, i) => {
+            el.textContent = i + 1;
+        });
+        deviceCount = document.querySelectorAll('#devicesList .device-item').length;
+    }
+
+    const saveBtn = document.getElementById('saveBtn');
+
+    function checkForm() {
+        const inputs = document.querySelectorAll('.card input[type="text"]:not(.dropdown-search)');
+        const bankVal = document.getElementById('bankValue').value;
+        const anyFilled = bankVal || Array.from(inputs).some(inp => inp.value.trim() !== '');
+        if (anyFilled) {
+            saveBtn.style.background = 'linear-gradient(135deg, #3a5bd9, #2a4bc9)';
+            saveBtn.style.boxShadow = '0 6px 24px rgba(42, 75, 201, 0.65), inset 0 1px 0 rgba(255,255,255,0.30)';
+        } else {
+            saveBtn.style.background = '';
+            saveBtn.style.boxShadow = '';
+        }
+    }
+
+    checkForm();
+
+    document.addEventListener('input', function(e) {
+        if (e.target.type === 'text' && !e.target.classList.contains('dropdown-search')) {
+            checkForm();
+        }
+    });
+
+})();
+</script>
+
+{% endblock %}

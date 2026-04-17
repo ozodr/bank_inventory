@@ -1,0 +1,197 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block content %}
+
+<div class="card">
+
+<h2>{% trans "Kirish tarixi" %}</h2>
+
+<a href="{% url 'dashboard' %}">
+<button type="button">{% trans "Bosh sahifa" %}</button>
+</a>
+
+<!-- Filter form -->
+<form method="get" action="{% url 'login_history' %}">
+<div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:15px; margin-bottom:20px;">
+    <div style="display:flex; flex-direction:column; flex:1; min-width:140px;">
+        <label>{% trans "Boshlanish sana" %}</label>
+        <input type="date" name="start_date" value="{{ request.GET.start_date }}">
+    </div>
+    <div style="display:flex; flex-direction:column; flex:1; min-width:140px;">
+        <label>{% trans "Tugash sana" %}</label>
+        <input type="date" name="end_date" value="{{ request.GET.end_date }}">
+    </div>
+
+    <!-- Hodim nomi dropdown -->
+    <div style="display:flex; flex-direction:column; flex:1; min-width:160px;">
+        <label>{% trans "Hodim nomi" %}</label>
+        <div class="custom-select-wrapper">
+            <div class="custom-select-trigger {% if request.GET.username %}selected{% endif %}" id="userTrigger">
+                <span id="userLabel">
+                    {% if request.GET.username %}
+                        {{ request.GET.username }}
+                    {% else %}
+                        {% trans "Hodim tanlang" %}
+                    {% endif %}
+                </span>
+                <svg class="select-arrow" viewBox="0 0 20 20" fill="none">
+                    <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <div class="custom-dropdown" id="userDropdown">
+                <div class="dropdown-search-wrap">
+                    <input type="text" class="dropdown-search" placeholder="{% trans 'Qidirish...' %}" id="userSearch" autocomplete="off">
+                </div>
+                <div class="dropdown-list" id="userList">
+                    <div class="dropdown-item" data-value="">
+                        <span class="item-icon">👥</span>
+                        {% trans "Barchasi" %}
+                    </div>
+                    {% for user in users %}
+                    <div class="dropdown-item" data-value="{{ user.username }}">
+                        <span class="item-icon">👤</span>
+                        {{ user.username }}
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            <input type="hidden" name="username" id="userValue" value="{{ request.GET.username }}">
+        </div>
+    </div>
+
+    <div style="display:flex; align-items:flex-end; padding-bottom:14px;">
+        <button type="submit">{% trans "Filter" %}</button>
+    </div>
+</div>
+</form>
+
+<div style="overflow-x:auto; margin-top:20px;">
+<table class="report-table">
+<thead>
+<tr>
+<th>{% trans "Operator" %}</th>
+<th>{% trans "Kirish vaqti" %}</th>
+<th>{% trans "IP manzil" %}</th>
+</tr>
+</thead>
+<tbody>
+{% for item in history %}
+<tr>
+<td>{{ item.user.username }}</td>
+<td>{{ item.login_time|date:"d-m-Y H:i" }}</td>
+<td>{{ item.ip_address }}</td>
+</tr>
+{% empty %}
+<tr>
+<td colspan="3">{% trans "Kirish tarixi topilmadi" %}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+
+<!-- Pagination -->
+{% if history.paginator.num_pages > 1 %}
+<div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center; align-items:center; margin-top:20px;">
+
+    {% if history.has_previous %}
+        <a href="?page=1{% if request.GET.start_date %}&start_date={{ request.GET.start_date }}&end_date={{ request.GET.end_date }}{% endif %}{% if request.GET.username %}&username={{ request.GET.username }}{% endif %}">
+            <button type="button">« {% trans "Birinchi" %}</button>
+        </a>
+        <a href="?page={{ history.previous_page_number }}{% if request.GET.start_date %}&start_date={{ request.GET.start_date }}&end_date={{ request.GET.end_date }}{% endif %}{% if request.GET.username %}&username={{ request.GET.username }}{% endif %}">
+            <button type="button">‹ {% trans "Oldingi" %}</button>
+        </a>
+    {% endif %}
+
+    <span style="padding: 6px 12px;">
+        {{ history.number }} / {{ history.paginator.num_pages }} {% trans "sahifa" %}
+        &nbsp;({% trans "Jami" %}: {{ history.paginator.count }} {% trans "ta" %})
+    </span>
+
+    {% if history.has_next %}
+        <a href="?page={{ history.next_page_number }}{% if request.GET.start_date %}&start_date={{ request.GET.start_date }}&end_date={{ request.GET.end_date }}{% endif %}{% if request.GET.username %}&username={{ request.GET.username }}{% endif %}">
+            <button type="button">{% trans "Keyingi" %} ›</button>
+        </a>
+        <a href="?page={{ history.paginator.num_pages }}{% if request.GET.start_date %}&start_date={{ request.GET.start_date }}&end_date={{ request.GET.end_date }}{% endif %}{% if request.GET.username %}&username={{ request.GET.username }}{% endif %}">
+            <button type="button">{% trans "Oxirgi" %} »</button>
+        </a>
+    {% endif %}
+
+</div>
+{% endif %}
+
+</div>
+
+<script>
+(function () {
+    function setupDropdown(triggerId, dropdownId, labelId, valueId, searchId, listId) {
+        const trigger  = document.getElementById(triggerId);
+        const dropdown = document.getElementById(dropdownId);
+        const label    = document.getElementById(labelId);
+        const hidden   = document.getElementById(valueId);
+        const search   = document.getElementById(searchId);
+        const list     = document.getElementById(listId);
+
+        const noResult = document.createElement('div');
+        noResult.className = 'no-result';
+        noResult.textContent = '{% trans "Natija topilmadi" %}';
+        list.appendChild(noResult);
+
+        trigger.addEventListener('click', function (e) {
+            e.stopPropagation();
+            const isOpen = dropdown.classList.contains('open');
+            closeAll();
+            if (!isOpen) {
+                dropdown.classList.add('open');
+                trigger.classList.add('active');
+                search.value = '';
+                filterItems('');
+                setTimeout(() => search.focus(), 50);
+            }
+        });
+
+        search.addEventListener('input', function () {
+            filterItems(this.value.trim().toLowerCase());
+        });
+
+        list.addEventListener('click', function (e) {
+            const item = e.target.closest('.dropdown-item');
+            if (!item) return;
+            const val = item.dataset.value;
+            list.querySelectorAll('.dropdown-item').forEach(i => i.classList.remove('active-item'));
+            item.classList.add('active-item');
+            label.textContent = val || '{% trans "Hodim tanlang" %}';
+            trigger.classList.add('selected');
+            hidden.value = val;
+            closeAll();
+        });
+
+        function filterItems(q) {
+            const items = list.querySelectorAll('.dropdown-item');
+            let visible = 0;
+            items.forEach(function (item) {
+                const text = item.textContent.trim().toLowerCase();
+                if (text.includes(q)) {
+                    item.classList.remove('hidden');
+                    visible++;
+                } else {
+                    item.classList.add('hidden');
+                }
+            });
+            noResult.style.display = visible === 0 ? 'block' : 'none';
+        }
+    }
+
+    function closeAll() {
+        document.querySelectorAll('.custom-dropdown').forEach(d => d.classList.remove('open'));
+        document.querySelectorAll('.custom-select-trigger').forEach(t => t.classList.remove('active'));
+    }
+
+    document.addEventListener('click', closeAll);
+
+    setupDropdown('userTrigger', 'userDropdown', 'userLabel', 'userValue', 'userSearch', 'userList');
+})();
+</script>
+
+{% endblock %}

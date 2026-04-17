@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block content %}
+
+<style>
+    .container { max-width: 1400px !important; }
+    .card { padding: 30px 20px; }
+    @media (max-width: 768px) {
+        .container { max-width: 100% !important; padding: 0 8px; }
+        .card { padding: 15px 10px; border-radius: 14px; }
+        .report-table th, .report-table td { padding: 8px 6px; font-size: 12px; }
+        button { padding: 6px 10px; font-size: 12px; }
+    }
+</style>
+
+<div class="card">
+
+<h2>{% trans "Qurilmalarni qidirish" %}</h2>
+
+<!--<a href="{% url 'dashboard' %}">-->
+<!--<button type="button">{% trans "Bosh sahifa" %}</button>-->
+<!--</a>-->
+
+<!-- FILTER QISMI -->
+<form method="get">
+
+<div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:20px; margin-top:15px;">
+
+<input type="text" name="bank" placeholder="{% trans 'Bank nomi' %}" value="{{ request.GET.bank }}">
+
+
+<input type="text" name="floor" placeholder="{% trans 'Qavat' %}" value="{{ request.GET.floor }}">
+
+<input type="text" name="room" placeholder="{% trans 'Xona raqami' %}" value="{{ request.GET.room }}">
+
+<input type="text" name="desk" placeholder="{% trans 'Stol raqami' %}" value="{{ request.GET.desk }}">
+
+<input type="text" name="port" placeholder="{% trans 'Port raqami' %}" value="{{ request.GET.port }}">
+
+<input type="text" name="serial" placeholder="{% trans 'Seriya raqami' %}" value="{{ request.GET.serial }}">
+
+<input type="text" name="ip" placeholder="{% trans 'IP address' %}" value="{{ request.GET.ip }}">
+
+<button type="submit">{% trans "Qidirish" %}</button>
+
+</div>
+
+</form>
+
+<!-- NATIJA JADVALI -->
+{% if results %}
+
+<div style="overflow-x:auto; margin-top:10px;">
+<table class="report-table" style="min-width:1100px; width:100%;">
+
+<thead>
+<tr>
+<th>{% trans "Bank" %}</th>
+<th>{% trans "Qavat" %}</th>
+<th>{% trans "Xona" %}</th>
+<th>{% trans "Stol" %}</th>
+<th>{% trans "Qurilma" %}</th>
+<th>{% trans "Port" %}</th>
+<th>{% trans "Serial" %}</th>
+<th>{% trans "IP" %}</th>
+<th>{% trans "Operator" %}</th>
+<th>{% trans "Sana" %}</th>
+<th style="min-width:120px;">{% trans "Amal" %}</th>
+</tr>
+</thead>
+
+<tbody>
+{% for item in results %}
+<tr>
+<td>{{ item.bank.name }}</td>
+<td>{{ item.floor_number }}</td>
+<td>{{ item.room_number }}</td>
+<td>{{ item.desk_number }}</td>
+<td>{{ item.device.name }}</td>
+<td>{{ item.port_number }}</td>
+<td>{{ item.serial_number }}</td>
+<td>{{ item.ip_address }}</td>
+<td>{{ item.operator.username }}</td>
+<td>{{ item.created_at|date:"d-m-Y H:i" }}</td>
+<td>
+    <a href="{% url 'edit_inventory' item.id %}">
+        <button type="button">{% trans "Tahrirlash" %}</button>
+    </a>
+</td>
+</tr>
+{% endfor %}
+</tbody>
+
+</table>
+</div>
+
+<!-- PAGINATION -->
+{% if results.paginator.num_pages > 1 %}
+<div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center; align-items:center; margin-top:20px;">
+
+    {% if results.has_previous %}
+        <a href="?page=1{% if request.GET.floor %}&floor={{ request.GET.floor }}{% endif %}{% if request.GET.room %}&room={{ request.GET.room }}{% endif %}{% if request.GET.desk %}&desk={{ request.GET.desk }}{% endif %}{% if request.GET.port %}&port={{ request.GET.port }}{% endif %}{% if request.GET.serial %}&serial={{ request.GET.serial }}{% endif %}{% if request.GET.ip %}&ip={{ request.GET.ip }}{% endif %}">
+            <button type="button">« {% trans "Birinchi" %}</button>
+        </a>
+        <a href="?page={{ results.previous_page_number }}{% if request.GET.floor %}&floor={{ request.GET.floor }}{% endif %}{% if request.GET.room %}&room={{ request.GET.room }}{% endif %}{% if request.GET.desk %}&desk={{ request.GET.desk }}{% endif %}{% if request.GET.port %}&port={{ request.GET.port }}{% endif %}{% if request.GET.serial %}&serial={{ request.GET.serial }}{% endif %}{% if request.GET.ip %}&ip={{ request.GET.ip }}{% endif %}">
+            <button type="button">‹ {% trans "Oldingi" %}</button>
+        </a>
+    {% endif %}
+
+    <span style="padding: 6px 12px;">
+        {{ results.number }} / {{ results.paginator.num_pages }} {% trans "sahifa" %}
+        &nbsp;({% trans "Jami" %}: {{ results.paginator.count }} {% trans "ta" %})
+    </span>
+
+    {% if results.has_next %}
+        <a href="?page={{ results.next_page_number }}{% if request.GET.floor %}&floor={{ request.GET.floor }}{% endif %}{% if request.GET.room %}&room={{ request.GET.room }}{% endif %}{% if request.GET.desk %}&desk={{ request.GET.desk }}{% endif %}{% if request.GET.port %}&port={{ request.GET.port }}{% endif %}{% if request.GET.serial %}&serial={{ request.GET.serial }}{% endif %}{% if request.GET.ip %}&ip={{ request.GET.ip }}{% endif %}">
+            <button type="button">{% trans "Keyingi" %} ›</button>
+        </a>
+        <a href="?page={{ results.paginator.num_pages }}{% if request.GET.floor %}&floor={{ request.GET.floor }}{% endif %}{% if request.GET.room %}&room={{ request.GET.room }}{% endif %}{% if request.GET.desk %}&desk={{ request.GET.desk }}{% endif %}{% if request.GET.port %}&port={{ request.GET.port }}{% endif %}{% if request.GET.serial %}&serial={{ request.GET.serial }}{% endif %}{% if request.GET.ip %}&ip={{ request.GET.ip }}{% endif %}">
+            <button type="button">{% trans "Oxirgi" %} »</button>
+        </a>
+    {% endif %}
+
+</div>
+{% endif %}
+
+{% else %}
+<p style="text-align:center; margin-top:20px; color:#888;">{% trans "Natija topilmadi" %}</p>
+{% endif %}
+
+</div>
+
+{% endblock %}

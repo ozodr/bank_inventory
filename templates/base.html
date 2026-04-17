@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+{% load static %}
+{% load static i18n %}
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% trans "Bank inventar tizimi" %}</title>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+<header>
+    <div class="header-inner">
+        <h2>{% trans "Bank inventar tizimi" %}</h2>
+
+        {% if request.user.is_authenticated %}
+        <div class="header-nav">
+            <span>👤 {{ request.user.username }}</span>
+            <a href="{% url 'profile' %}">{% trans "Profil" %}</a>
+            {% if request.user.profile.role == 'admin' %}
+            <a href="{% url 'login_history' %}">{% trans "Kirish tarixi" %}</a>
+            <a href="{% url 'manage_users' %}">{% trans "Hodimlar" %}</a>
+            {% endif %}
+            <a href="{% url 'logout' %}" style="background:rgba(220,50,50,0.15); border-color:rgba(220,50,50,0.3); color:#e05260;">
+                {% trans "Chiqish" %}
+            </a>
+
+            <!-- Til tanlash -->
+            {% get_current_language as LANGUAGE_CODE %}
+            {% get_available_languages as LANGUAGES %}
+            <form action="{% url 'set_language' %}" method="post" style="display:inline;">
+                {% csrf_token %}
+                <input name="next" type="hidden" value="{{ request.path }}">
+                <select name="language" onchange="this.form.submit()" style="
+                    padding: 5px 12px;
+                    border-radius: 10px;
+                    border: 1px solid rgba(91,141,238,0.3);
+                    background: rgba(255,255,255,0.55);
+                    font-family: inherit;
+                    font-size: 13px;
+                    font-weight: 600;
+                    color: #2d2d4e;
+                    cursor: pointer;
+                    backdrop-filter: blur(8px);
+                ">
+                    {% for lang_code, lang_name in LANGUAGES %}
+                    <option value="{{ lang_code }}" {% if lang_code == LANGUAGE_CODE %}selected{% endif %}>
+                        {% if lang_code == 'uz' %}🇺🇿 O'zbek{% endif %}
+                        {% if lang_code == 'ru' %}🇷🇺 Русский{% endif %}
+                    </option>
+                    {% endfor %}
+                </select>
+            </form>
+
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- NAV TUGMALAR -->
+    {% if request.user.is_authenticated %}
+    <div class="main-nav">
+        <a href="{% url 'dashboard' %}" class="nav-btn {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+            🏠 {% trans "Dashboard" %}
+        </a>
+        <a href="{% url 'search' %}" class="nav-btn {% if request.resolver_match.url_name == 'search' %}active{% endif %}">
+            🔍 {% trans "Qidiruv" %}
+        </a>
+        <a href="{% url 'reports' %}" class="nav-btn {% if request.resolver_match.url_name == 'reports' %}active{% endif %}">
+            📊 {% trans "Hisobotlar" %}
+        </a>
+        {% if request.user.profile.role == 'admin' %}
+        <a href="{% url 'manage_banks' %}" class="nav-btn {% if request.resolver_match.url_name == 'manage_banks' %}active{% endif %}">
+            🏦 {% trans "Banklar" %}
+        </a>
+        <a href="{% url 'manage_devices' %}" class="nav-btn {% if request.resolver_match.url_name == 'manage_devices' %}active{% endif %}">
+            🖥️ {% trans "Qurilmalar" %}
+        </a>
+        {% endif %}
+    </div>
+    {% endif %}
+
+</header>
+
+<div class="container">
+
+{% block content %}
+{% endblock %}
+
+</div>
+
+</body>
+
+</html>

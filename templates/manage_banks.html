@@ -17,7 +17,7 @@
         {% csrf_token %}
         <input type="hidden" name="action" value="add_bank">
         <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
-            <input type="text" name="name" placeholder="Bank nomi" style="flex:1; min-width:200px;" required>
+            <input type="text" name="name" placeholder="{% trans 'Bank nomi' %}" style="flex:1; min-width:200px;" required>
             <button type="submit">➕ {% trans "Qo'shish" %}</button>
         </div>
     </form>

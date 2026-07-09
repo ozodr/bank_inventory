@@ -3,7 +3,7 @@
 
 {% block content %}
 <div class="card">
-    <h2>🖥️ Qurilmalar boshqaruvi</h2>
+    <h2>🖥️ {% trans "Qurilmalar boshqaruvi" %}</h2>
 
     {% if error %}
     <p style="color:#e05260; background:rgba(220,50,50,0.1); padding:10px 16px; border-radius:10px;">{{ error }}</p>
@@ -17,8 +17,8 @@
         {% csrf_token %}
         <input type="hidden" name="action" value="add_device">
         <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
-            <input type="text" name="name" placeholder="Qurilma nomi" style="flex:1; min-width:200px;" required>
-            <button type="submit">➕ Qo'shish</button>
+            <input type="text" name="name" placeholder="{% trans 'Qurilma nomi' %}" style="flex:1; min-width:200px;" required>
+            <button type="submit">➕ {% trans "Qo'shish" %}</button>
         </div>
     </form>
 
@@ -28,8 +28,8 @@
         <thead>
             <tr>
                 <th>#</th>
-                <th>Qurilma nomi</th>
-                <th style="min-width:100px;">Amal</th>
+                <th>{% trans "Qurilma nomi" %}</th>
+                <th style="min-width:100px;">{% trans "Amal" %}</th>
             </tr>
         </thead>
         <tbody>
@@ -38,21 +38,22 @@
                 <td>{{ forloop.counter }}</td>
                 <td>{{ device.name }}</td>
                 <td>
+                    {% trans "qurilmasini o'chirmoqchimisiz?" as confirm_msg %}
                     <form method="post" action="{% url 'delete_device' device.id %}"
-                          onsubmit="return confirm('{{ device.name }} qurilmasini o\'chirmoqchimisiz?')">
+                          onsubmit="return confirm('{{ device.name|escapejs }} {{ confirm_msg|escapejs }}')">
                         {% csrf_token %}
                         <button type="submit" style="
                             background:linear-gradient(135deg,#e05260,#c0392b);
                             color:white; border:none;
                             padding:6px 14px; border-radius:20px;
                             cursor:pointer; font-size:13px;">
-                            🗑 O'chir
+                            🗑 {% trans "O'chir" %}
                         </button>
                     </form>
                 </td>
             </tr>
         {% empty %}
-            <tr><td colspan="3">Qurilmalar topilmadi</td></tr>
+            <tr><td colspan="3">{% trans "Qurilmalar topilmadi" %}</td></tr>
         {% endfor %}
         </tbody>
     </table>

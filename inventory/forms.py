@@ -6,7 +6,7 @@ class InventoryForm(forms.ModelForm):
 
     class Meta:
         model = Inventory
-        fields = "__all__"
+        exclude = ['operator', 'created_at']
 
     def clean_ip_address(self):
         ip = self.cleaned_data.get("ip_address")

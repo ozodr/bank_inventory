@@ -20,11 +20,14 @@
 {% endfor %}
 </select>
 
+<label>{% trans "Qavat" %}</label>
+<input type="text" name="floor_number" value="{{ item.floor_number }}">
+
 <label>{% trans "Xona" %}</label>
-<input type="text" name="room" value="{{ item.room_number }}">
+<input type="text" name="room_number" value="{{ item.room_number }}">
 
 <label>{% trans "Stol" %}</label>
-<input type="text" name="desk" value="{{ item.desk_number }}">
+<input type="text" name="desk_number" value="{{ item.desk_number }}">
 
 <label>{% trans "Qurilma" %}</label>
 <select name="device">
@@ -35,14 +38,17 @@
 {% endfor %}
 </select>
 
+<label>{% trans "Model nomi" %}</label>
+<input type="text" name="model_name" value="{{ item.model_name }}">
+
 <label>{% trans "Port" %}</label>
-<input type="text" name="port" value="{{ item.port_number }}">
+<input type="text" name="port_number" value="{{ item.port_number }}">
 
 <label>{% trans "Serial" %}</label>
-<input type="text" name="serial" value="{{ item.serial_number }}">
+<input type="text" name="serial_number" value="{{ item.serial_number }}">
 
 <label>{% trans "IP" %}</label>
-<input type="text" name="ip" value="{{ item.ip_address }}">
+<input type="text" name="ip_address" value="{{ item.ip_address }}">
 
 <button type="submit">{% trans "Saqlash" %}</button>
 

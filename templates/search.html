@@ -100,10 +100,10 @@
 <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center; align-items:center; margin-top:20px;">
 
     {% if results.has_previous %}
-        <a href="?page=1{% if request.GET.floor %}&floor={{ request.GET.floor }}{% endif %}{% if request.GET.room %}&room={{ request.GET.room }}{% endif %}{% if request.GET.desk %}&desk={{ request.GET.desk }}{% endif %}{% if request.GET.port %}&port={{ request.GET.port }}{% endif %}{% if request.GET.serial %}&serial={{ request.GET.serial }}{% endif %}{% if request.GET.ip %}&ip={{ request.GET.ip }}{% endif %}">
+        <a href="?page=1{% if request.GET.bank %}&bank={{ request.GET.bank }}{% endif %}{% if request.GET.floor %}&floor={{ request.GET.floor }}{% endif %}{% if request.GET.room %}&room={{ request.GET.room }}{% endif %}{% if request.GET.desk %}&desk={{ request.GET.desk }}{% endif %}{% if request.GET.port %}&port={{ request.GET.port }}{% endif %}{% if request.GET.serial %}&serial={{ request.GET.serial }}{% endif %}{% if request.GET.ip %}&ip={{ request.GET.ip }}{% endif %}">
             <button type="button">« {% trans "Birinchi" %}</button>
         </a>
-        <a href="?page={{ results.previous_page_number }}{% if request.GET.floor %}&floor={{ request.GET.floor }}{% endif %}{% if request.GET.room %}&room={{ request.GET.room }}{% endif %}{% if request.GET.desk %}&desk={{ request.GET.desk }}{% endif %}{% if request.GET.port %}&port={{ request.GET.port }}{% endif %}{% if request.GET.serial %}&serial={{ request.GET.serial }}{% endif %}{% if request.GET.ip %}&ip={{ request.GET.ip }}{% endif %}">
+        <a href="?page={{ results.previous_page_number }}{% if request.GET.bank %}&bank={{ request.GET.bank }}{% endif %}{% if request.GET.floor %}&floor={{ request.GET.floor }}{% endif %}{% if request.GET.room %}&room={{ request.GET.room }}{% endif %}{% if request.GET.desk %}&desk={{ request.GET.desk }}{% endif %}{% if request.GET.port %}&port={{ request.GET.port }}{% endif %}{% if request.GET.serial %}&serial={{ request.GET.serial }}{% endif %}{% if request.GET.ip %}&ip={{ request.GET.ip }}{% endif %}">
             <button type="button">‹ {% trans "Oldingi" %}</button>
         </a>
     {% endif %}
@@ -114,10 +114,10 @@
     </span>
 
     {% if results.has_next %}
-        <a href="?page={{ results.next_page_number }}{% if request.GET.floor %}&floor={{ request.GET.floor }}{% endif %}{% if request.GET.room %}&room={{ request.GET.room }}{% endif %}{% if request.GET.desk %}&desk={{ request.GET.desk }}{% endif %}{% if request.GET.port %}&port={{ request.GET.port }}{% endif %}{% if request.GET.serial %}&serial={{ request.GET.serial }}{% endif %}{% if request.GET.ip %}&ip={{ request.GET.ip }}{% endif %}">
+        <a href="?page={{ results.next_page_number }}{% if request.GET.bank %}&bank={{ request.GET.bank }}{% endif %}{% if request.GET.floor %}&floor={{ request.GET.floor }}{% endif %}{% if request.GET.room %}&room={{ request.GET.room }}{% endif %}{% if request.GET.desk %}&desk={{ request.GET.desk }}{% endif %}{% if request.GET.port %}&port={{ request.GET.port }}{% endif %}{% if request.GET.serial %}&serial={{ request.GET.serial }}{% endif %}{% if request.GET.ip %}&ip={{ request.GET.ip }}{% endif %}">
             <button type="button">{% trans "Keyingi" %} ›</button>
         </a>
-        <a href="?page={{ results.paginator.num_pages }}{% if request.GET.floor %}&floor={{ request.GET.floor }}{% endif %}{% if request.GET.room %}&room={{ request.GET.room }}{% endif %}{% if request.GET.desk %}&desk={{ request.GET.desk }}{% endif %}{% if request.GET.port %}&port={{ request.GET.port }}{% endif %}{% if request.GET.serial %}&serial={{ request.GET.serial }}{% endif %}{% if request.GET.ip %}&ip={{ request.GET.ip }}{% endif %}">
+        <a href="?page={{ results.paginator.num_pages }}{% if request.GET.bank %}&bank={{ request.GET.bank }}{% endif %}{% if request.GET.floor %}&floor={{ request.GET.floor }}{% endif %}{% if request.GET.room %}&room={{ request.GET.room }}{% endif %}{% if request.GET.desk %}&desk={{ request.GET.desk }}{% endif %}{% if request.GET.port %}&port={{ request.GET.port }}{% endif %}{% if request.GET.serial %}&serial={{ request.GET.serial }}{% endif %}{% if request.GET.ip %}&ip={{ request.GET.ip }}{% endif %}">
             <button type="button">{% trans "Oxirgi" %} »</button>
         </a>
     {% endif %}

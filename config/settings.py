@@ -147,6 +147,7 @@ LOCALE_PATHS = [
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
 STATIC_URL = '/static/'
+STATIC_ROOT = BASE_DIR / "staticfiles"
 LOGIN_URL = '/'
 
 STATICFILES_DIRS = [

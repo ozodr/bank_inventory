@@ -11,6 +11,9 @@ __pycache__/
 db.sqlite3
 *.log
 
+# Collected static files (collectstatic output)
+staticfiles/
+
 # Compiled translations
 locale/*/LC_MESSAGES/*.mo
 
